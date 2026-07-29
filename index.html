@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dumbbell Üst Vücut Programı</title>
+  <style>
+    :root {
+      --paper: #f6f8f5;
+      --panel: #ffffff;
+      --ink: #171819;
+      --muted: #5f6660;
+      --line: #dce1da;
+      --green: #2f7d5d;
+      --green-dark: #215d46;
+      --coral: #c75f45;
+      --gold: #b8842d;
+      --teal: #40798c;
+      --soft-green: #e5f1ea;
+      --soft-coral: #f7e7e2;
+      --soft-gold: #f4ebd8;
+      --shadow: 0 16px 42px rgba(23, 24, 25, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      max-width: 710px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      min-width: 190px;
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      padding: 9px 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .btn.secondary {
+      background: var(--panel);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn.timer-btn {
+      min-width: 54px;
+      border-color: var(--line);
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .stat {
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(23, 24, 25, 0.04);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 24px;
+      line-height: 1.05;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .program-panel,
+    .side-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab {
+      min-height: 66px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: #fbfcfb;
+      color: var(--muted);
+      padding: 12px;
+      text-align: left;
+      font-weight: 900;
+    }
+
+    .tab:last-child {
+      border-right: 0;
+    }
+
+    .tab small {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .tab.active {
+      background: var(--ink);
+      color: white;
+    }
+
+    .session-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, var(--soft-green), #fff 70%);
+    }
+
+    .session-head h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .session-head p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .progress-wrap {
+      width: 160px;
+      text-align: right;
+    }
+
+    .progress-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .progress {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7ebe6;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+
+    .exercise-list {
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+    }
+
+    .exercise {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .exercise img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #edf0ed;
+      border: 1px solid var(--line);
+    }
+
+    .exercise-main {
+      min-width: 0;
+    }
+
+    .exercise-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .exercise h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .source-name {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: var(--soft-green);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .pill.coral {
+      background: var(--soft-coral);
+      color: #9e3f2e;
+    }
+
+    .pill.gold {
+      background: var(--soft-gold);
+      color: #7b581f;
+    }
+
+    .prescription {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      background: #fbfcfb;
+      min-height: 60px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .set-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 2px;
+      width: 82px;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfb;
+      color: var(--muted);
+      font-weight: 900;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .set-check small {
+      display: block;
+      color: inherit;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .set-check input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .set-check.done {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfb;
+      color: var(--ink);
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 38px;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(47, 125, 93, 0.12);
+    }
+
+    .cue-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #343836;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .cue-list li + li {
+      margin-top: 5px;
+    }
+
+    .side-panel {
+      position: sticky;
+      top: 18px;
+      overflow: hidden;
+    }
+
+    .side-section {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .side-section:last-child {
+      border-bottom: 0;
+    }
+
+    .side-section h2,
+    .side-section h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    .schedule {
+      display: grid;
+      gap: 8px;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      background: #fbfcfb;
+    }
+
+    .schedule-row strong {
+      color: var(--green-dark);
+      font-size: 13px;
+    }
+
+    .schedule-row span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .rule-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #353a37;
+      line-height: 1.48;
+      font-size: 14px;
+    }
+
+    .rule-list li + li {
+      margin-top: 8px;
+    }
+
+    .timer {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 72px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      font-size: 34px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .library {
+      display: grid;
+      gap: 8px;
+    }
+
+    .library-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      background: #fbfcfb;
+      font-size: 13px;
+    }
+
+    .library-row span {
+      color: var(--muted);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .footer {
+      margin: 18px 0 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .footer a {
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        padding: 14px;
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .tab {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tab:last-child {
+        border-bottom: 0;
+      }
+
+      .session-head {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-wrap {
+        width: 100%;
+        text-align: left;
+      }
+
+      .exercise {
+        grid-template-columns: 1fr;
+      }
+
+      .exercise img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+      }
+
+      .prescription {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .log-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .top-actions,
+      .side-panel,
+      .set-row,
+      .log-row {
+        display: none;
+      }
+
+      .shell {
+        max-width: none;
+        padding: 0;
+      }
+
+      .program-panel,
+      .exercise,
+      .stat {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Dumbbell + bench + vücut ağırlığı</p>
+        <h1>Dumbbell üst vücut programı</h1>
+        <p class="subtitle">Yazdığın hareketler veri setindeki en yakın egzersiz kayıtlarıyla eşleştirildi. Şimdilik iki günlük program var: üst vücut ve bacak + karın.</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn secondary" id="printBtn" type="button">Yazdır</button>
+        <button class="btn secondary" id="resetBtn" type="button">Sıfırla</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Program özeti">
+      <div class="stat">
+        <span>Plan</span>
+        <strong>2 gün</strong>
+      </div>
+      <div class="stat">
+        <span>Süre</span>
+        <strong>45-75 dk</strong>
+      </div>
+      <div class="stat">
+        <span>Hedef</span>
+        <strong>Tüm vücut</strong>
+      </div>
+      <div class="stat">
+        <span>Toplam</span>
+        <strong>48 set</strong>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="program-panel">
+        <nav class="tabs" aria-label="Antrenman günleri" id="tabs"></nav>
+        <div class="session-head">
+          <div>
+            <h2 id="sessionTitle"></h2>
+            <p id="sessionSummary"></p>
+          </div>
+          <div class="progress-wrap">
+            <span class="progress-label" id="progressLabel">0/0 set</span>
+            <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          </div>
+        </div>
+        <div class="exercise-list" id="exerciseList"></div>
+      </div>
+
+      <aside class="side-panel" aria-label="Program yan paneli">
+        <section class="side-section">
+          <h2>Antrenman sırası</h2>
+          <div class="schedule" id="schedule">
+          </div>
+        </section>
+
+        <section class="side-section">
+          <h3>Dinlenme</h3>
+          <div class="timer">
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="timer-actions">
+              <button class="btn timer-btn" type="button" data-seconds="60">60</button>
+              <button class="btn timer-btn" type="button" data-seconds="75">75</button>
+              <button class="btn timer-btn" type="button" data-seconds="90">90</button>
+              <button class="btn timer-btn" type="button" data-seconds="0">↻</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <h3>İlerleme kuralı</h3>
+          <ul class="rule-list">
+            <li>Her sette üst tekrar sınırına temiz formda ulaşırsan sonraki antrenmanda dambılı 1-2 kg artır.</li>
+            <li>Son iki tekrarda form bozuluyorsa aynı kiloda kal; önce tekrarları tamamla.</li>
+            <li>Omuz veya dirsek ağrısı olursa hareketi durdur, aralığı kısalt veya profesyonel destek al.</li>
+          </ul>
+        </section>
+
+        <section class="side-section">
+          <h3>Hareket kütüphanesi</h3>
+          <div class="library" id="library"></div>
+        </section>
+      </aside>
+    </section>
+
+    <p class="footer">Egzersiz verisi ve medya yolları <a href="https://github.com/hasaneyldrm/exercises-dataset" target="_blank" rel="noreferrer">hasaneyldrm/exercises-dataset</a> deposundaki kayıtlara göre hazırlandı. Medya atfı: Gym visual.</p>
+  </main>
+
+  <script>
+    const ASSET_BASE = "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/";
+    const STORAGE_KEY = "dumbbell-upper-program-v1";
+
+    const exerciseData = {
+      "0289": {
+        display: "Dambıl Bench Press",
+        source: "dumbbell bench press",
+        body: "Göğüs",
+        equipment: "Dambıl",
+        target: "Pectorals",
+        support: "Triceps, omuz",
+        image: "images/0289-SpYC0Kp.jpg",
+        gif: "videos/0289-SpYC0Kp.gif",
+        cues: [
+          "Ayaklar yerde, sırt bankta sabit kalsın.",
+          "Dambılları göğsün yanına kontrollü indir.",
+          "Yukarı iterken bilekleri düz, omuzları geride tut."
+        ]
+      },
+      "0308": {
+        display: "Dambıl Fly",
+        source: "dumbbell fly",
+        body: "Göğüs",
+        equipment: "Dambıl",
+        target: "Pectorals",
+        support: "Omuz",
+        image: "images/0308-yz9nUhF.jpg",
+        gif: "videos/0308-yz9nUhF.gif",
+        cues: [
+          "Dirsekleri hafif bükülü tut.",
+          "Kolları geniş yay çizerek indir.",
+          "Göğüste gerilme hissedince kontrollü şekilde kapat."
+        ]
+      },
+      "0293": {
+        display: "Dambıl Bent Over Row",
+        source: "dumbbell bent over row",
+        body: "Sırt",
+        equipment: "Dambıl",
+        target: "Upper back",
+        support: "Biceps, ön kol",
+        image: "images/0293-BJ0Hz5L.jpg",
+        gif: "videos/0293-BJ0Hz5L.gif",
+        cues: [
+          "Kalçadan öne eğil, sırtı düz tut.",
+          "Dambılları gövdeye doğru çek.",
+          "Üst noktada kürek kemiklerini sık, sonra kontrollü bırak."
+        ]
+      },
+      "0405": {
+        display: "Dambıl Shoulder Press",
+        source: "dumbbell seated shoulder press",
+        body: "Omuz",
+        equipment: "Dambıl",
+        target: "Delts",
+        support: "Triceps, üst sırt",
+        image: "images/0405-znQUdHY.jpg",
+        gif: "videos/0405-znQUdHY.gif",
+        cues: [
+          "Oturarak gövdeyi sabitle.",
+          "Dambılları omuz hizasından yukarı bastır.",
+          "Yukarıda dirsekleri kilitlemeden kontrollü indir."
+        ]
+      },
+      "0334": {
+        display: "Dambıl Lateral Raise",
+        source: "dumbbell lateral raise",
+        body: "Omuz",
+        equipment: "Dambıl",
+        target: "Delts",
+        support: "Traps",
+        image: "images/0334-DsgkuIt.jpg",
+        gif: "videos/0334-DsgkuIt.gif",
+        cues: [
+          "Dambılları yanlara, omuz hizasına kadar kaldır.",
+          "Dirsekleri hafif bükülü tut.",
+          "Sallanma olmadan yavaş indir."
+        ]
+      },
+      "0285": {
+        display: "Alternate Curl",
+        source: "dumbbell alternate biceps curl",
+        body: "Kol",
+        equipment: "Dambıl",
+        target: "Biceps",
+        support: "Ön kol",
+        image: "images/0285-BU15nH4.jpg",
+        gif: "videos/0285-BU15nH4.gif",
+        cues: [
+          "Üst kolu gövdeye yakın ve sabit tut.",
+          "Her tekrarı tek kol ile kontrollü kaldır.",
+          "Aşağı inerken ağırlığı düşürme, direnci koru."
+        ]
+      },
+      "0313": {
+        display: "Hammer Curl",
+        source: "dumbbell hammer curl",
+        body: "Kol",
+        equipment: "Dambıl",
+        target: "Biceps",
+        support: "Ön kol",
+        image: "images/0313-slDvUAU.jpg",
+        gif: "videos/0313-slDvUAU.gif",
+        cues: [
+          "Avuç içleri birbirine baksın.",
+          "Dirsekleri gövdeye yakın tut.",
+          "Bileği kırmadan ağırlığı yukarı taşı."
+        ]
+      },
+      "0259": {
+        display: "Close-Grip Push-Up",
+        source: "close-grip push-up",
+        body: "Kol",
+        equipment: "Vücut ağırlığı",
+        target: "Triceps",
+        support: "Göğüs, omuz",
+        image: "images/0259-x6KpKpq.jpg",
+        gif: "videos/0259-x6KpKpq.gif",
+        cues: [
+          "Eller omuzların altında ve birbirine yakın olsun.",
+          "Dirsekleri gövdeye yakın tutarak in.",
+          "Gövdeyi tek parça halinde yukarı it."
+        ]
+      },
+      "0362": {
+        display: "One Arm Triceps Extension",
+        source: "dumbbell one arm triceps extension (on bench)",
+        body: "Kol",
+        equipment: "Dambıl",
+        target: "Triceps",
+        support: "Omuz",
+        image: "images/0362-nAuHPcD.jpg",
+        gif: "videos/0362-nAuHPcD.gif",
+        cues: [
+          "Oturarak gövdeyi sabitle.",
+          "Üst kolu başa yakın ve dik tut.",
+          "Dambılı kontrollü indirip triceps ile yukarı uzat."
+        ]
+      },
+      "0413": {
+        display: "Dambıl Squat",
+        source: "dumbbell squat",
+        body: "Bacak",
+        equipment: "Dambıl",
+        target: "Glutes",
+        support: "Quadriceps, hamstring",
+        image: "images/0413-HsvHqgf.jpg",
+        gif: "videos/0413-HsvHqgf.gif",
+        cues: [
+          "Ayaklar omuz genişliğinde, göğüs yukarıda kalsın.",
+          "Kalçayı geriye alarak kontrollü çömel.",
+          "Topuklardan güç alıp dizleri içeri düşürmeden yüksel."
+        ]
+      },
+      "3470": {
+        display: "Body Lunge",
+        source: "forward lunge (male)",
+        body: "Bacak",
+        equipment: "Vücut ağırlığı",
+        target: "Glutes",
+        support: "Quadriceps, hamstring",
+        image: "images/3470-kMzUs9Y.jpg",
+        gif: "videos/3470-kMzUs9Y.gif",
+        cues: [
+          "Dik duruşla ileriye büyük bir adım at.",
+          "Ön diz ayak bileği hizasında kalacak şekilde alçal.",
+          "Ön topuktan iterek başlangıca dön, sonra taraf değiştir."
+        ]
+      },
+      "1760": {
+        display: "Dambıl Sumo Squat",
+        source: "closest dataset media: dumbbell goblet squat",
+        body: "Bacak",
+        equipment: "Dambıl",
+        target: "Glutes",
+        support: "Adductor, quadriceps",
+        image: "images/1760-yn8yg1r.jpg",
+        gif: "videos/1760-yn8yg1r.gif",
+        cues: [
+          "Ayakları omuzdan geniş aç, parmak uçlarını hafif dışa çevir.",
+          "Dambılı gövdenin önünde tutup dizleri ayak yönünde takip ettir.",
+          "Kalçayı sıkıp kontrollü şekilde yukarı kalk."
+        ]
+      },
+      "0586": {
+        display: "Lying Dumbbell Leg Curl",
+        source: "closest dataset media: lever lying leg curl",
+        body: "Bacak",
+        equipment: "Dambıl",
+        target: "Hamstrings",
+        support: "Calves",
+        image: "images/0586-17lJ1kr.jpg",
+        gif: "videos/0586-17lJ1kr.gif",
+        cues: [
+          "Yüzüstü yat, dambılı ayakların arasında güvenli şekilde sabitle.",
+          "Kalçayı yerde tutarak topukları kalçaya doğru çek.",
+          "Ağırlığı bırakmadan yavaşça başlangıç pozisyonuna dön."
+        ]
+      },
+      "0417": {
+        display: "Standing Calf Raises",
+        source: "dumbbell standing calf raise",
+        body: "Baldır",
+        equipment: "Dambıl",
+        target: "Calves",
+        support: "Ayak bileği stabilitesi",
+        image: "images/0417-dPmaUaU.jpg",
+        gif: "videos/0417-dPmaUaU.gif",
+        cues: [
+          "Dik dur, dengeyi koru ve gövdeyi sallama.",
+          "Topukları mümkün olduğunca yukarı kaldır.",
+          "Tepede kısa durakla, sonra yavaşça aşağı in."
+        ]
+      },
+      "0274": {
+        display: "Crunch",
+        source: "crunch floor",
+        body: "Karın",
+        equipment: "Vücut ağırlığı",
+        target: "Abs",
+        support: "Core",
+        image: "images/0274-TFqbd8t.jpg",
+        gif: "videos/0274-TFqbd8t.gif",
+        cues: [
+          "Bel yerde, dizler bükülü ve ayaklar sabit kalsın.",
+          "Omuzları karın kasıyla yerden kaldır.",
+          "Boynu çekmeden kontrollü şekilde geri in."
+        ]
+      },
+      "0865": {
+        display: "Leg Raises",
+        source: "lying leg-hip raise",
+        body: "Karın",
+        equipment: "Vücut ağırlığı",
+        target: "Abs",
+        support: "Hip flexors",
+        image: "images/0865-9IxJdtC.jpg",
+        gif: "videos/0865-9IxJdtC.gif",
+        cues: [
+          "Sırt üstü yat, elleri destek için kalça altına al.",
+          "Bacakları kontrollü şekilde yukarı kaldır.",
+          "Bel boşluğunu artırmadan yavaşça aşağı indir."
+        ]
+      },
+      "2135": {
+        display: "Plank",
+        source: "closest dataset media: weighted front plank",
+        body: "Karın",
+        equipment: "Vücut ağırlığı",
+        target: "Abs",
+        support: "Core, glutes",
+        image: "images/2135-VBAWRPG.jpg",
+        gif: "videos/2135-VBAWRPG.gif",
+        cues: [
+          "Dirsekler omuzların altında, vücut düz çizgide olsun.",
+          "Karın ve kalçayı sık, belin çökmesine izin verme.",
+          "Nefesi tutmadan süreyi tamamla."
+        ]
+      }
+    };
+
+    const sessions = [
+      {
+        id: "day1",
+        label: "1. Gün",
+        small: "Üst vücut",
+        title: "1. gün üst vücut antrenmanı",
+        summary: "Sıralama: göğüs, sırt, omuz, biceps ve triceps. Büyük hareketlerde kontrollü ağır, izolasyonlarda temiz tekrar.",
+        order: ["Göğüs", "Sırt", "Omuz", "Biceps", "Triceps"],
+        items: [
+          { id: "0289", sets: 3, reps: "12", rest: 90, tempo: "2-1-1", rpe: "7-8" },
+          { id: "0308", sets: 3, reps: "10-9-8", rest: 75, tempo: "3-1-1", rpe: "7-8" },
+          { id: "0293", sets: 3, reps: "12-11-Maks.", rest: 90, tempo: "2-1-2", rpe: "7-8" },
+          { id: "0405", sets: 3, reps: "11-10-9", rest: 90, tempo: "2-1-1", rpe: "7-8" },
+          { id: "0334", sets: 3, reps: "12-11-10", rest: 60, tempo: "2-1-2", rpe: "8" },
+          { id: "0285", sets: 3, reps: "12-12-Maks.", rest: 60, tempo: "2-1-2", rpe: "8" },
+          { id: "0313", sets: 3, reps: "11-10-9", rest: 60, tempo: "2-1-2", rpe: "8" },
+          { id: "0259", sets: 3, reps: "Maks.", rest: 75, tempo: "2-0-1", rpe: "8" },
+          { id: "0362", sets: 3, reps: "10", rest: 60, tempo: "2-1-1", rpe: "7-8" }
+        ]
+      },
+      {
+        id: "day2",
+        label: "2. Gün",
+        small: "Bacak + karın",
+        title: "2. gün bacak ve karın antrenmanı",
+        summary: "Squat ve lunge ile alt vücudu yükle, baldırı tamamla, karın bloğunu maksimum tekrar ve süreyle bitir.",
+        order: ["Squat", "Lunge", "Baldır", "Karın"],
+        items: [
+          { id: "0413", sets: 3, reps: "12", rest: 90, tempo: "3-1-1", rpe: "7-8" },
+          { id: "3470", sets: 3, reps: "Maks.", rest: 75, tempo: "2-1-1", rpe: "8" },
+          { id: "1760", sets: 3, reps: "15", rest: 90, tempo: "3-1-1", rpe: "7-8" },
+          { id: "0417", sets: 3, reps: "Maks.", rest: 60, tempo: "2-1-2", rpe: "8" },
+          { id: "0274", sets: 3, reps: "Maks.", rest: 45, tempo: "2-1-2", rpe: "8" },
+          { id: "0865", sets: 3, reps: "Maks.", rest: 45, tempo: "2-1-2", rpe: "8" },
+          { id: "2135", sets: 3, reps: "Maks.", rest: 45, tempo: "Sabit", rpe: "8" }
+        ]
+      }
+    ];
+
+    let state = loadState();
+    let activeSession = sessions.some((session) => session.id === state.activeSession) ? state.activeSession : "day1";
+    let timerInterval = null;
+    let timerRemaining = 0;
+
+    const tabsEl = document.getElementById("tabs");
+    const exerciseListEl = document.getElementById("exerciseList");
+    const sessionTitleEl = document.getElementById("sessionTitle");
+    const sessionSummaryEl = document.getElementById("sessionSummary");
+    const progressLabelEl = document.getElementById("progressLabel");
+    const progressBarEl = document.getElementById("progressBar");
+    const libraryEl = document.getElementById("library");
+    const scheduleEl = document.getElementById("schedule");
+    const timerDisplayEl = document.getElementById("timerDisplay");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function sessionById(id) {
+      return sessions.find((session) => session.id === id) || sessions[0];
+    }
+
+    function setKey(sessionId, exerciseId, setIndex) {
+      return `${sessionId}:${exerciseId}:set:${setIndex}`;
+    }
+
+    function fieldKey(sessionId, exerciseId, field) {
+      return `${sessionId}:${exerciseId}:${field}`;
+    }
+
+    function renderTabs() {
+      if (!tabsEl) return;
+      tabsEl.innerHTML = "";
+      sessions.forEach((session) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `tab${session.id === activeSession ? " active" : ""}`;
+        button.innerHTML = `${session.label}<small>${session.small}</small>`;
+        button.addEventListener("click", () => {
+          activeSession = session.id;
+          state.activeSession = activeSession;
+          saveState();
+          render();
+        });
+        tabsEl.appendChild(button);
+      });
+    }
+
+    function renderSession() {
+      const session = sessionById(activeSession);
+      sessionTitleEl.textContent = session.title;
+      sessionSummaryEl.textContent = session.summary;
+      exerciseListEl.innerHTML = "";
+
+      session.items.forEach((item) => {
+        const exercise = exerciseData[item.id];
+        const article = document.createElement("article");
+        article.className = "exercise";
+        article.innerHTML = `
+          <img src="${ASSET_BASE + exercise.gif}" alt="${exercise.display}" loading="lazy" data-fallback="${ASSET_BASE + exercise.image}">
+          <div class="exercise-main">
+            <div class="exercise-title">
+              <div>
+                <h3>${exercise.display}</h3>
+                <div class="source-name">${exercise.source}</div>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="pill">${exercise.body}</span>
+              <span class="pill coral">${exercise.target}</span>
+              <span class="pill gold">${exercise.equipment}</span>
+            </div>
+            <div class="prescription">
+              <div class="metric"><span>Set</span><strong>${item.sets}</strong></div>
+              <div class="metric"><span>Tekrar</span><strong>${item.reps}</strong></div>
+              <div class="metric"><span>Dinlenme</span><strong>${item.rest} sn</strong></div>
+              <div class="metric"><span>RPE</span><strong>${item.rpe}</strong></div>
+            </div>
+            <div class="set-row" aria-label="${exercise.display} set takibi">
+              ${Array.from({ length: item.sets }, (_, index) => renderSetBox(session.id, item, index + 1)).join("")}
+            </div>
+            <div class="log-row">
+              <div class="field">
+                <label for="${session.id}-${item.id}-weight">Kilo</label>
+                <input id="${session.id}-${item.id}-weight" inputmode="decimal" placeholder="kg" value="${state[fieldKey(session.id, item.id, "weight")] || ""}">
+              </div>
+              <div class="field">
+                <label for="${session.id}-${item.id}-notes">Not</label>
+                <textarea id="${session.id}-${item.id}-notes" rows="1" placeholder="Tekrar, his, form" spellcheck="true">${state[fieldKey(session.id, item.id, "notes")] || ""}</textarea>
+              </div>
+            </div>
+            <ul class="cue-list">
+              ${exercise.cues.map((cue) => `<li>${cue}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+
+        const img = article.querySelector("img");
+        img.addEventListener("error", () => {
+          if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+            img.src = img.dataset.fallback;
+          }
+        });
+
+        article.querySelectorAll("input[type='checkbox']").forEach((input) => {
+          input.addEventListener("change", (event) => {
+            const label = event.target.closest(".set-check");
+            label.classList.toggle("done", event.target.checked);
+            state[event.target.dataset.key] = event.target.checked;
+            saveState();
+            updateProgress();
+          });
+        });
+
+        article.querySelectorAll("input:not([type='checkbox']), textarea").forEach((field) => {
+          field.addEventListener("input", (event) => {
+            const key = event.target.id.endsWith("weight")
+              ? fieldKey(session.id, item.id, "weight")
+              : fieldKey(session.id, item.id, "notes");
+            state[key] = event.target.value;
+            saveState();
+          });
+        });
+
+        exerciseListEl.appendChild(article);
+      });
+
+      updateProgress();
+      renderSchedule(session);
+    }
+
+    function setTarget(item, setNumber) {
+      const parts = item.reps.split("-").map((part) => part.trim()).filter(Boolean);
+      if (parts.length === item.sets) return parts[setNumber - 1];
+      return item.reps;
+    }
+
+    function formatSetTarget(target) {
+      if (/maks/i.test(target)) return "Maks.";
+      if (/sn/i.test(target)) return target;
+      return `${target} tekrar`;
+    }
+
+    function renderSetBox(sessionId, item, setNumber) {
+      const key = setKey(sessionId, item.id, setNumber);
+      const checked = Boolean(state[key]);
+      const target = formatSetTarget(setTarget(item, setNumber));
+      return `
+        <label class="set-check${checked ? " done" : ""}">
+          <input type="checkbox" data-key="${key}" ${checked ? "checked" : ""}>
+          Set ${setNumber}
+          <small>${target}</small>
+        </label>
+      `;
+    }
+
+    function updateProgress() {
+      const session = sessionById(activeSession);
+      let total = 0;
+      let done = 0;
+      session.items.forEach((item) => {
+        total += item.sets;
+        for (let setNumber = 1; setNumber <= item.sets; setNumber += 1) {
+          if (state[setKey(session.id, item.id, setNumber)]) done += 1;
+        }
+      });
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      progressLabelEl.textContent = `${done}/${total} set`;
+      progressBarEl.style.width = `${percent}%`;
+    }
+
+    function renderLibrary() {
+      const usedIds = [...new Set(sessions.flatMap((session) => session.items.map((item) => item.id)))];
+      libraryEl.innerHTML = usedIds.map((id) => {
+        const exercise = exerciseData[id];
+        return `<div class="library-row"><strong>${exercise.display}</strong><span>${exercise.body}</span></div>`;
+      }).join("");
+    }
+
+    function renderSchedule(session) {
+      scheduleEl.innerHTML = session.order.map((label, index) => {
+        return `<div class="schedule-row"><strong>${index + 1}</strong><span>${label}</span></div>`;
+      }).join("");
+    }
+
+    function renderTimer() {
+      const minutes = Math.floor(timerRemaining / 60).toString().padStart(2, "0");
+      const seconds = (timerRemaining % 60).toString().padStart(2, "0");
+      timerDisplayEl.textContent = `${minutes}:${seconds}`;
+    }
+
+    function startTimer(seconds) {
+      clearInterval(timerInterval);
+      timerRemaining = seconds;
+      renderTimer();
+      if (!seconds) return;
+      timerInterval = setInterval(() => {
+        timerRemaining = Math.max(0, timerRemaining - 1);
+        renderTimer();
+        if (timerRemaining === 0) clearInterval(timerInterval);
+      }, 1000);
+    }
+
+    function render() {
+      renderTabs();
+      renderSession();
+      renderLibrary();
+    }
+
+    document.querySelectorAll("[data-seconds]").forEach((button) => {
+      button.addEventListener("click", () => startTimer(Number(button.dataset.seconds)));
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const ok = window.confirm("Set işaretleri, kilo ve notlar silinsin mi?");
+      if (!ok) return;
+      state = { activeSession };
+      saveState();
+      render();
+    });
+
+    renderTimer();
+    render();
+  </script>
+</body>
+</html>
